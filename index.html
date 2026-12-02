@@ -206,34 +206,23 @@
     <div class="container">
       <div class="section-header">
         <span class="section-label">Enrollment</span>
-        <h2 class="section-title">Free Participation with Optional Upgrade</h2>
-        <p class="section-desc">Start completely free. An optional paid upgrade with additional benefits will be announced later.</p>
+        <h2 class="section-title">This Cohort Is Completely Free</h2>
+        <p class="section-desc">Enroll at no cost for this 27-day challenge. Future cohorts of this program will be offered as a paid course.</p>
       </div>
-      <div class="pricing-grid">
+      <div class="pricing-grid pricing-grid-single">
         <div class="pricing-card free">
           <div class="pricing-badge">Free</div>
           <h3 class="pricing-title">Free Enrollment</h3>
-          <div class="pricing-price"><span class="price-amount">$0</span><span class="price-period">Forever free</span></div>
+          <div class="pricing-price"><span class="price-amount">$0</span><span class="price-period">This cohort only</span></div>
           <ul class="pricing-features">
-            <li><i data-lucide="check"></i> Free enrollment</li>
+            <li><i data-lucide="check"></i> Free enrollment for this challenge</li>
             <li><i data-lucide="check"></i> Daily live training access</li>
             <li><i data-lucide="check"></i> Learning across six core areas</li>
             <li><i data-lucide="check"></i> WhatsApp community updates</li>
             <li><i data-lucide="check"></i> Full free learning experience</li>
           </ul>
           <a href="#enroll" class="btn btn-primary btn-block">Enroll for Free</a>
-        </div>
-        <div class="pricing-card upgrade">
-          <div class="pricing-badge optional">Optional</div>
-          <h3 class="pricing-title">Paid Upgrade</h3>
-          <div class="pricing-price"><span class="price-amount">TBA</span><span class="price-period">Details coming soon</span></div>
-          <ul class="pricing-features">
-            <li><i data-lucide="info"></i> Additional details to be announced</li>
-            <li><i data-lucide="info"></i> Pricing to be announced</li>
-            <li><i data-lucide="info"></i> Benefits to be announced</li>
-          </ul>
-          <a href="#enroll" class="btn btn-outline btn-block">Express Interest in Paid Upgrade</a>
-          <p class="pricing-note">Selecting this preference does not require payment now.</p>
+          <p class="pricing-note">Note: Future runs of this program will be a paid course. This current cohort remains free.</p>
         </div>
       </div>
     </div>
@@ -263,14 +252,11 @@
               <div class="form-group"><label for="whatsapp">WhatsApp Number <span class="required">*</span></label><input type="tel" id="whatsapp" name="whatsapp" required placeholder="+92 300 1234567"><span class="error-msg" id="whatsappError"></span></div>
               <div class="form-group"><label for="profession">Current Profession <span class="required">*</span></label><select id="profession" name="profession" required><option value="">Select profession</option><option value="Student">Student</option><option value="Freelancer">Freelancer</option><option value="Entrepreneur">Entrepreneur</option><option value="Job Holder">Job Holder</option><option value="Agency Owner">Agency Owner</option><option value="Other">Other</option></select><span class="error-msg" id="professionError"></span></div>
             </div>
-            <div class="form-row">
-              <div class="form-group"><label for="experience">Experience Level <span class="required">*</span></label><select id="experience" name="experience" required><option value="">Select level</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Experienced">Experienced</option></select><span class="error-msg" id="experienceError"></span></div>
-              <div class="form-group"><label for="preference">Enrollment Preference <span class="required">*</span></label><select id="preference" name="preference" required><option value="">Select preference</option><option value="Free Enrollment">Free Enrollment</option><option value="Interested in Paid Upgrade">Interested in Paid Upgrade</option></select><span class="error-msg" id="preferenceError"></span></div>
-            </div>
+            <div class="form-group"><label for="experience">Experience Level <span class="required">*</span></label><select id="experience" name="experience" required><option value="">Select level</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Experienced">Experienced</option></select><span class="error-msg" id="experienceError"></span></div>
             <div class="form-group"><label for="reason">Why do you want to join? <span class="required">*</span></label><textarea id="reason" name="reason" required rows="3" placeholder="Briefly share your motivation..."></textarea><span class="error-msg" id="reasonError"></span></div>
-            <div class="form-group checkbox-group"><label class="checkbox-label"><input type="checkbox" id="privacy" name="privacy" required><span class="checkmark"></span> I agree to the processing of my information for enrollment purposes. <span class="required">*</span></label><span class="error-msg" id="privacyError"></span></div>
+            <div class="form-group checkbox-group"><label class="checkbox-label"><input type="checkbox" id="privacy" name="privacy" required> I agree to the processing of my information for enrollment purposes. <span class="required">*</span></label><span class="error-msg" id="privacyError"></span></div>
             <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitBtn"><span class="btn-text">Reserve My Free Spot</span><span class="btn-loading" style="display:none"><i data-lucide="loader-2" class="spin"></i> Submitting...</span></button>
-            <p class="form-note">No payment required. You'll receive confirmation and next steps after submission.</p>
+            <p class="form-note">No payment required. Future cohorts will be a paid course — this one is free.</p>
           </form>
           <div class="success-screen" id="successScreen" style="display:none">
             <div class="success-icon"><i data-lucide="check-circle-2"></i></div>
@@ -288,11 +274,13 @@
       <div class="section-header"><span class="section-label">FAQ</span><h2 class="section-title">Frequently Asked Questions</h2></div>
       <div class="faq-list">
         <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>What is the 27-Day Sales Challenge?</span><i data-lucide="chevron-down"></i></button><div class="faq-answer"><p>It is a practical 27-day learning program focused on sales and business development through daily live Google Meet sessions covering Fiverr, Upwork, LinkedIn, email marketing, sales fundamentals, and business development.</p></div></div>
-        <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>Is enrollment free?</span><i data-lucide="chevron-down"></i></button><div class="faq-answer"><p>Yes. Enrollment is completely free. There is an optional paid upgrade whose details will be announced later.</p></div></div>
+        <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>Is enrollment free?</span><i data-lucide="chevron-down"></i></button><div class="faq-answer"><p>Yes. This cohort is completely free — no payment is required. Future cohorts of this program will be offered as a paid course.</p></div></div>
         <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>When does the challenge begin?</span><i data-lucide="chevron-down"></i></button><div class="faq-answer"><p>The challenge starts on 21 December 2026.</p></div></div>
         <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>Is this suitable for beginners?</span><i data-lucide="chevron-down"></i></button><div class="faq-answer"><p>Yes. The program is designed to be beginner-friendly. No prior sales experience is required.</p></div></div>
         <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>Will there be daily live sessions?</span><i data-lucide="chevron-down"></i></button><div class="faq-answer"><p>Yes. Daily live training sessions on Google Meet throughout the 27 days.</p></div></div>
         <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>How do I receive joining instructions?</span><i data-lucide="chevron-down"></i></button><div class="faq-answer"><p>After enrolling, join the WhatsApp community. Updates and Google Meet links will be shared there.</p></div></div>
+        <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>Will this always be free?</span><i data-lucide="chevron-down"></i></button><div class="faq-answer"><p>This current cohort is free. Going forward, this program will be offered as a paid course. Enrolling now gives you access to this free challenge only.</p></div></div>
+        <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>Do I need previous sales experience?</span><i data-lucide="chevron-down"></i></button><div class="faq-answer"><p>No. The challenge is open to complete beginners as well as those with some experience.</p></div></div>
       </div>
     </div>
   </section>
