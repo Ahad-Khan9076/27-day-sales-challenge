@@ -6,19 +6,9 @@
 (function () {
   'use strict';
 
-  // ============================================
-  // CONFIGURATION
-  // ============================================
-  // Replace this URL with your deployed Google Apps Script Web App URL
   const GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
-
-  // Challenge start date: 21 December 2026, 00:00:00 PKT (UTC+5)
-  // Using ISO string with timezone offset for consistency
   const CHALLENGE_START = new Date('2026-12-21T00:00:00+05:00');
 
-  // ============================================
-  // INITIALIZATION
-  // ============================================
   document.addEventListener('DOMContentLoaded', () => {
     initLucideIcons();
     initHeader();
@@ -31,49 +21,30 @@
     initEnrollmentForm();
   });
 
-  // ============================================
-  // LUCIDE ICONS
-  // ============================================
   function initLucideIcons() {
-    if (typeof lucide !== 'undefined') {
-      lucide.createIcons();
-    }
+    if (typeof lucide !== 'undefined') lucide.createIcons();
   }
 
-  // ============================================
-  // HEADER SCROLL
-  // ============================================
   function initHeader() {
     const header = document.getElementById('header');
     if (!header) return;
-
     const onScroll = () => {
-      if (window.scrollY > 20) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
+      if (window.scrollY > 20) header.classList.add('scrolled');
+      else header.classList.remove('scrolled');
     };
-
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
 
-  // ============================================
-  // MOBILE MENU
-  // ============================================
   function initMobileMenu() {
     const toggle = document.getElementById('mobileToggle');
     const nav = document.getElementById('nav');
     if (!toggle || !nav) return;
-
     toggle.addEventListener('click', () => {
       toggle.classList.toggle('active');
       nav.classList.toggle('open');
       document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
     });
-
-    // Close on link click
     nav.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         toggle.classList.remove('active');
@@ -83,9 +54,6 @@
     });
   }
 
-  // ============================================
-  // COUNTDOWN TIMER
-  // ============================================
   function initCountdown() {
     const daysEl = document.getElementById('days');
     const hoursEl = document.getElementById('hours');
@@ -93,43 +61,33 @@
     const secondsEl = document.getElementById('seconds');
     const countdownEl = document.getElementById('countdown');
     const messageEl = document.getElementById('countdownMessage');
-
     if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
 
     function updateCountdown() {
       const now = new Date();
       const diff = CHALLENGE_START - now;
-
       if (diff <= 0) {
-        // Challenge has started
         if (countdownEl) countdownEl.style.display = 'none';
         if (messageEl) messageEl.style.display = 'block';
         return;
       }
-
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
       const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
       const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
       daysEl.textContent = String(days).padStart(2, '0');
       hoursEl.textContent = String(hours).padStart(2, '0');
       minutesEl.textContent = String(minutes).padStart(2, '0');
       secondsEl.textContent = String(seconds).padStart(2, '0');
     }
-
     updateCountdown();
     setInterval(updateCountdown, 1000);
   }
 
-  // ============================================
-  // LEARNING CARDS TOGGLE
-  // ============================================
   function initLearnCards() {
     document.querySelectorAll('.learn-card').forEach(card => {
       const toggle = card.querySelector('.learn-toggle');
       if (!toggle) return;
-
       toggle.addEventListener('click', () => {
         const isOpen = card.classList.contains('open');
         card.classList.toggle('open');
@@ -138,40 +96,29 @@
     });
   }
 
-  // ============================================
-  // FAQ ACCORDION
-  // ============================================
   function initFAQ() {
     document.querySelectorAll('.faq-item').forEach(item => {
       const question = item.querySelector('.faq-question');
       if (!question) return;
-
       question.addEventListener('click', () => {
         const isOpen = item.classList.contains('open');
-
-        // Close others
         document.querySelectorAll('.faq-item.open').forEach(other => {
           if (other !== item) {
             other.classList.remove('open');
             other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
           }
         });
-
         item.classList.toggle('open');
         question.setAttribute('aria-expanded', !isOpen);
       });
     });
   }
 
-  // ============================================
-  // SMOOTH SCROLL
-  // ============================================
   function initSmoothScroll() {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
         const targetId = this.getAttribute('href');
         if (targetId === '#') return;
-
         const target = document.querySelector(targetId);
         if (target) {
           e.preventDefault();
@@ -183,16 +130,11 @@
     });
   }
 
-  // ============================================
-  // SCROLL REVEAL
-  // ============================================
   function initScrollReveal() {
     const elements = document.querySelectorAll(
       '.section-header, .learn-card, .phase-card, .step, .pricing-card, .audience-tag, .faq-item, .about-content, .about-visual, .experience-content, .experience-visual, .enroll-info, .enroll-form-container'
     );
-
     elements.forEach(el => el.classList.add('reveal'));
-
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach(entry => {
@@ -204,67 +146,50 @@
       },
       { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
     );
-
     elements.forEach(el => observer.observe(el));
   }
 
-  // ============================================
-  // ENROLLMENT FORM
-  // ============================================
   function initEnrollmentForm() {
     const form = document.getElementById('enrollmentForm');
-    const successScreen = document.getElementById('successScreen');
     if (!form) return;
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-
-      // Clear previous errors
       clearErrors();
-
-      // Validate
       if (!validateForm()) return;
 
-      // Prepare data
       const formData = {
         fullName: document.getElementById('fullName').value.trim(),
         email: document.getElementById('email').value.trim().toLowerCase(),
         whatsapp: document.getElementById('whatsapp').value.trim(),
         profession: document.getElementById('profession').value,
         experience: document.getElementById('experience').value,
-        preference: document.getElementById('preference').value,
+        preference: 'Free Enrollment',
         reason: document.getElementById('reason').value.trim(),
-        linkedin: document.getElementById('linkedin').value.trim(),
-        fiverr: document.getElementById('fiverr').value.trim(),
-        upwork: document.getElementById('upwork').value.trim(),
+        linkedin: (document.getElementById('linkedin') && document.getElementById('linkedin').value.trim()) || '',
+        fiverr: (document.getElementById('fiverr') && document.getElementById('fiverr').value.trim()) || '',
+        upwork: (document.getElementById('upwork') && document.getElementById('upwork').value.trim()) || '',
       };
 
-      // UI loading state
       setLoading(true);
 
       try {
-        // Check if URL is configured
         if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('YOUR_GOOGLE_APPS_SCRIPT')) {
-          // Demo mode: simulate success for local testing
           console.warn('Google Apps Script URL not configured. Running in demo mode.');
           await simulateSubmission(formData);
           showSuccess();
           return;
         }
 
-        // Real submission to Google Apps Script
         const response = await fetch(GOOGLE_SCRIPT_URL, {
           method: 'POST',
           mode: 'cors',
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(formData),
         });
 
         let result = null;
         const contentType = response.headers.get('content-type') || '';
-        
         if (contentType.includes('application/json')) {
           result = await response.json();
         } else {
@@ -288,7 +213,6 @@
         }
       } catch (err) {
         console.error('Submission error:', err);
-        
         if (GOOGLE_SCRIPT_URL && !GOOGLE_SCRIPT_URL.includes('YOUR_GOOGLE_APPS_SCRIPT')) {
           try {
             await submitViaFormEncoded(formData);
@@ -298,7 +222,6 @@
             console.error('Fallback submission also failed:', fallbackErr);
           }
         }
-
         showFormError('Unable to submit right now. Please check your connection and try again, or join the WhatsApp community directly.');
       } finally {
         setLoading(false);
@@ -339,20 +262,14 @@
       valid = false;
     }
 
-    const preference = document.getElementById('preference').value;
-    if (!preference) {
-      setError('preference', 'Please select enrollment preference');
-      valid = false;
-    }
-
     const reason = document.getElementById('reason').value.trim();
     if (!reason || reason.length < 10) {
       setError('reason', 'Please share why you want to join (at least 10 characters)');
       valid = false;
     }
 
-    const privacy = document.getElementById('privacy').checked;
-    if (!privacy) {
+    const privacy = document.getElementById('privacy');
+    if (privacy && !privacy.checked) {
       setError('privacy', 'You must agree to continue');
       valid = false;
     }
@@ -396,9 +313,7 @@
     btn.disabled = loading;
     if (text) text.style.display = loading ? 'none' : 'inline';
     if (loadingEl) loadingEl.style.display = loading ? 'inline-flex' : 'none';
-    if (loading && typeof lucide !== 'undefined') {
-      lucide.createIcons();
-    }
+    if (loading && typeof lucide !== 'undefined') lucide.createIcons();
   }
 
   function showSuccess() {
@@ -422,13 +337,10 @@
     Object.keys(data).forEach(key => {
       params.append(key, data[key] || '');
     });
-
     await fetch(GOOGLE_SCRIPT_URL, {
       method: 'POST',
       mode: 'no-cors',
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded',
-      },
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: params.toString(),
     });
   }
